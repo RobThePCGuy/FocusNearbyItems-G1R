@@ -16,17 +16,17 @@ M.USE_THICK_OUTLINE    = true     -- pass the subsystem's "thick outline" flag
 -- ---- distance bands (uu; 100 uu = 1 m, with on/off hysteresis) -------------
 M.NEAR_HANDOFF_ON      = 300.0     -- 3m: reclaim from the game above this
 M.NEAR_HANDOFF_OFF     = 200.0     -- 2m: hand back to the game below this (it owns near)
-M.MAX_RADIUS_ON        = 2500.0    -- 25m: outline out to here
-M.MAX_RADIUS_OFF       = 2700.0    -- 27m: drop only past here (hysteresis margin)
+M.MAX_RADIUS_ON        = 3000.0    -- 25m: outline out to here
+M.MAX_RADIUS_OFF       = 3700.0    -- 27m: drop only past here (hysteresis margin)
 
 -- ---- view cone -------------------------------------------------------------
 M.REQUIRE_IN_VIEW      = false
-M.VIEW_HALF_ANGLE_DEG  = 15.0      -- lower = tighter to screen center
+M.VIEW_HALF_ANGLE_DEG  = 25.0      -- lower = tighter to screen center
 
 M.REQUIRE_PLAYER_USABLE = true     -- only outline items meant for the player
 
 -- ---- line of sight ---------------------------------------------------------
-M.REQUIRE_LINE_OF_SIGHT = false
+M.REQUIRE_LINE_OF_SIGHT = true
 M.LOS_DEBOUNCE_PASSES   = 4        -- occluded this many passes in a row before we drop it
 M.LOS_END_GAP           = 60.0     -- stop the ray this many uu short of the item
 M.LOS_TRACE_CHANNEL     = 0        -- ETraceTypeQuery: TraceTypeQuery1 (Visibility)
@@ -64,20 +64,20 @@ M.AIM_DARK_RANGE                = 280.0  -- uu (2.8m) floor for the ratchet rang
 M.AIM_DARK_RANGE_MAX            = 400.0  -- uu (4m) cap on the ratchet range
 M.AIM_DARK_COS                  = math.cos(10.0 * math.pi / 180.0)  -- aim cone half-angle; edit the 10.0 (degrees)
 M.AIM_DARK_PASSES               = 3      -- refused passes (~0.75s) before marking a corpse looted
-M.LOOTED_FILE                   = "D:/Games/Gothic 1 Remake/G1R/Binaries/Win64/ue4ss/Mods/FocusNearbyPickups/fnp_looted.txt"
+M.LOOTED_FILE                   = "../fnp_looted.txt"
 
 -- ---- chests ----------------------------------------------------------------
 M.HIGHLIGHT_CHESTS            = true
 M.CHEST_CLASS                 = "InteractiveObjectActor"
 M.CHEST_NAME_TERMS            = { "chest" }   -- lowercase substring match on the actor name
 M.CHEST_NAME_EXCLUDE          = { "bp_it" }   -- item blueprints subclass the same actor
-M.CHEST_REQUIRE_LINE_OF_SIGHT = false          -- stops chest outlines bleeding through walls
+M.CHEST_REQUIRE_LINE_OF_SIGHT = true          -- stops chest outlines bleeding through walls
 M.CHEST_DIM_OPENED            = true          -- darken opened chests (see main.lua)
 
 -- ---- auto-loot (loose world items only; never corpses/chests) --------------
 M.AUTO_LOOT_ENABLED                = true
 M.AUTO_LOOT_RADIUS                 = 180.0  -- 1.8m; close enough to feel like walking over the item
-M.AUTO_LOOT_REQUIRE_IN_VIEW        = false   -- don't vacuum items behind the player
+M.AUTO_LOOT_REQUIRE_IN_VIEW        = true   -- don't vacuum items behind the player
 M.AUTO_LOOT_VIEW_HALF_ANGLE_DEG    = 35.0   -- wider than the highlight cone, still roughly in front
 M.AUTO_LOOT_COOLDOWN_MS            = 400    -- per-item retry guard if the server delays pickup
 M.AUTO_LOOT_MAX_PER_PASS           = 2      -- cap server calls per pass
